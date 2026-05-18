@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGs Gender Equality – Scenario Questions</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1593639409477-0f27c0c9ef41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTMyMXwwfDF8c2VhcmNofDF8fGFtdXNlbWVudCUyMHBhcmt8ZW58MHx8fHwxNjc5MDg4NzE0&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center fixed;
+    background-size: cover;
+}
+
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 25px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 10;
+    text-shadow: 2px 2px 4px black;
+}
+
+/* Flowers */
+.flower {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.3s;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+}
+
+/* Question Box */
+#questionBox {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 800px;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+#questionBox h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #4a148c;
+}
+
+#optionsContainer {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.dropBox {
+    width: 45%;
+    min-height: 150px;
+    background: #f3e5f5;
+    border: 3px dashed #7b1fa2;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 18px;
+    color: #4a148c;
+    text-align: center;
+}
+
+.draggableItem {
+    padding: 8px 12px;
+    margin: 8px;
+    background: #ce93d8;
+    border-radius: 10px;
+    cursor: grab;
+    font-weight: bold;
+}
+
+/* End Screen */
+#endScreen {
+    display: none;
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#endScreen h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+#endScreen button {
+    padding: 15px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ffcc00;
+}
+
+#endScreen button:hover {
+    background: #ffdd33;
+}
+</style>
+</head>
+<body>
+
+<div id="header">
+    <div>SDGs Gender Equality – Scenario Questions</div>
+    <div>Correct Answers: <span id="score">0</span></div>
+</div>
+
+<!-- Flowers -->
+<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="flower" id="flower0" data-id="0">
+<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="flower" id="flower1" data-id="1">
+<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="flower" id="flower2" data-id="2">
+
+<!-- Question Box -->
+<div id="questionBox">
+    <h2 id="questionTitle">Drag the statements to the correct box</h2>
+    <div id="optionsContainer">
+        <div class="dropBox" id="equalityBox">Gender Equality</div>
+        <div class="dropBox" id="inequalityBox">Gender Inequality</div>
+    </div>
+    <div id="draggablesContainer"></div>
+</div>
+
+<!-- End Screen -->
+<div id="endScreen">
+    <h1 id="endMessage"></h1>
+    <button id="endButton"></button>
+</div>
+
+<script>
+// Randomly position flowers in lower half
+const flowers = document.querySelectorAll('.flower');
+flowers.forEach(flower => {
+    flower.style.left = Math.random() * 90 + 'vw';
+    flower.style.top = (50 + Math.random() * 40) + 'vh';
+});
+
+// Question sets (3 sets, each has 2 concepts)
+const questionSets = [
+{
+    items: [
+        { text: "Girls can pursue any career they want", correctBox: "equalityBox" },
+        { text: "Boys shouldn't help with household chores", correctBox: "inequalityBox" },
+        { text: "Women can become leaders", correctBox: "equalityBox" },
+        { text: "Girls should stay at home instead of school", correctBox: "inequalityBox" }
+    ]
+},
+{
+    items: [
+        { text: "Equal pay for same work", correctBox: "equalityBox" },
+        { text: "Men earn more just because they are men", correctBox: "inequalityBox" },
+        { text: "Opportunities should be based on skills, not gender", correctBox: "equalityBox" },
+        { text: "Women can't play sports competitively", correctBox: "inequalityBox" }
+    ]
+},
+{
+    items: [
+        { text: "Both boys and girls can cook and clean", correctBox: "equalityBox" },
+        { text: "Only men should make decisions at work", correctBox: "inequalityBox" },
+        { text: "Girls can become scientists", correctBox: "equalityBox" },
+        { text: "Girls shouldn't participate in debates", correctBox: "inequalityBox" }
+    ]
+}
+];
+
+let score = 0;
+let currentSet = 0;
+
+const scoreDisplay = document.getElementById('score');
+const questionBox = document.getElementById('questionBox');
+const draggablesContainer = document.getElementById('draggablesContainer');
+const equalityBox = document.getElementById('equalityBox');
+const inequalityBox = document.getElementById('inequalityBox');
+const endScreen = document.getElementById('endScreen');
+const endMessage = document.getElementById('endMessage');
+const endButton = document.getElementById('endButton');
+
+function startQuestionSet(setIndex){
+    questionBox.style.display = 'block';
+    draggablesContainer.innerHTML = '';
+
+    const items = questionSets[setIndex].items;
+    // shuffle items
+    items.sort(() => Math.random() - 0.5);
+
+    items.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'draggableItem';
+        div.innerText = item.text;
+        div.draggable = true;
+        div.dataset.correct = item.correctBox;
+
+        div.addEventListener('dragstart', dragStart);
+        draggablesContainer.appendChild(div);
+    });
+}
+
+function dragStart(e){
+    e.dataTransfer.setData("text/plain", e.target.dataset.correct);
+    e.dataTransfer.setData("id", e.target.innerText);
+}
+
+function allowDrop(e){ e.preventDefault(); }
+
+function drop(e){
+    e.preventDefault();
+    const correctBox = e.dataTransfer.getData("text/plain");
+    const itemText = e.dataTransfer.getData("id");
+
+    const targetId = e.currentTarget.id;
+    const itemDivs = Array.from(draggablesContainer.children);
+    const draggedDiv = itemDivs.find(div => div.innerText === itemText);
+
+    if(draggedDiv){
+        draggedDiv.remove();
+        e.currentTarget.appendChild(draggedDiv);
+
+        if(correctBox === targetId){
+            score++;
+            scoreDisplay.innerText = score;
+        }
+    }
+
+   
