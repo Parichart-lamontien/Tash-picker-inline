@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGs Gender Equality Expert Certificate</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #f9f5f2;
+}
+
+#certificate {
+    width: 800px;
+    height: 600px;
+    border: 10px solid #4a148c;
+    padding: 50px;
+    box-sizing: border-box;
+    background: #fff8e1;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#certificate h1 {
+    font-size: 48px;
+    color: #4a148c;
+    margin-bottom: 20px;
+}
+
+#certificate h2 {
+    font-size: 32px;
+    color: #6a1b9a;
+    margin: 20px 0;
+}
+
+#certificate p {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+#nameInput {
+    padding: 10px;
+    font-size: 20px;
+    margin-bottom: 20px;
+    width: 60%;
+    text-align: center;
+    border-radius: 8px;
+    border: 2px solid #4a148c;
+}
+
+#downloadBtn {
+    padding: 15px 30px;
+    font-size: 22px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#downloadBtn:hover {
+    background: #ffdd33;
+}
+
+/* Print styling */
+@media print {
+    body {
+        background: none;
+    }
+    #nameInput, #downloadBtn {
+        display: none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="certificate">
+    <h1>SDGs Gender Equality Expert</h1>
+    <p>This certificate is proudly awarded to</p>
+    <h2 id="userName">[Your Name]</h2>
+    <p>For successfully completing the SDGs Gender Equality Game</p>
+</div>
+
+<input type="text" id="nameInput" placeholder="Enter Your Name">
+<button id="downloadBtn">Download Certificate</button>
+
+<script>
+const nameInput = document.getElementById('nameInput');
+const userName = document.getElementById('userName');
+const downloadBtn = document.getElementById('downloadBtn');
+
+nameInput.addEventListener('input', () => {
+    userName.textContent = nameInput.value || "[Your Name]";
+});
+
+downloadBtn.addEventListener('click', () => {
+    window.print();
+});
+</script>
+
+</body>
+</html>
