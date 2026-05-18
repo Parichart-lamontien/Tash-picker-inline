@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDGs Gender Equality</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        background: linear-gradient(#87ceeb, #c8f0a4);
+    }
+
+    /* Header */
+    #header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px 25px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        z-index: 10;
+        text-shadow: 2px 2px 4px black;
+    }
+
+    /* Village */
+    #village {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        background:
+            linear-gradient(to bottom, #87ceeb 0%, #87ceeb 60%, #5fa84f 60%, #5fa84f 100%);
+    }
+
+    /* Straw Hut */
+    .hut {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .hut:hover {
+        transform: scale(1.08);
+    }
+
+    .hut .roof {
+        width: 0;
+        height: 0;
+        border-left: 50px solid transparent;
+        border-right: 50px solid transparent;
+        border-bottom: 50px solid #d2a679;
+        position: absolute;
+        top: 0;
+    }
+
+    .hut .body {
+        width: 80px;
+        height: 60px;
+        background: #8b5a2b;
+        position: absolute;
+        top: 45px;
+        left: 10px;
+        border-radius: 5px;
+    }
+
+    .hut .door {
+        width: 20px;
+        height: 30px;
+        background: #3e2723;
+        position: absolute;
+        bottom: 0;
+        left: 30px;
+    }
+
+    /* Question Modal */
+    #questionModal {
+        display: none;
+        position: fixed;
+        z-index: 20;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 70%;
+        max-width: 600px;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #questionText {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .optionBtn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 12px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background: #f0f0f0;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .optionBtn:hover {
+        background: #d8d8d8;
+    }
+
+    /* End Screen */
+    #endScreen {
+        display: none;
+        position: fixed;
+        z-index: 30;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        color: white;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    #endScreen h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+    }
+
+    #endScreen button {
+        padding: 15px 30px;
+        font-size: 22px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #ffcc00;
+    }
+
+    #endScreen button:hover {
+        background: #ffdd33;
+    }
+
+</style>
+</head>
+<body>
+
+<div id="header">
+    <div>SDGs Gender Equality</div>
+    <div>Correct Answers: <span id="score">0</span></div>
+</div>
+
+<div id="village">
+
+    <!-- 10 Huts -->
+    <div class="hut" style="top:150px; left:100px;" data-id="0">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:300px; left:250px;" data-id="1">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:180px; left:450px;" data-id="2">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:350px; left:600px;" data-id="3">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:120px; left:750px;" data-id="4">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:400px; left:900px;" data-id="5">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:200px; left:1050px;" data-id="6">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:450px; left:150px;" data-id="7">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:500px; left:500px;" data-id="8">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+    <div class="hut" style="top:480px; left:850px;" data-id="9">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+    </div>
+
+</div>
+
+<!-- Question Modal -->
+<div id="questionModal">
+    <div id="questionText"></div>
+    <div id="options"></div>
+</div>
+
+<!-- End Screen -->
+<div id="endScreen">
+    <h1 id="endMessage"></h1>
+    <button id="endButton"></button>
+</div>
+
+<script>
+
+const questions = [
+{
+    question: "What does gender equality mean?",
+    options: [
+        "Equal rights and opportunities for all genders",
+        "Only women should work",
+        "Men are more important",
+        "Girls cannot study"
+    ],
+    answer: 0
+},
+{
+    question: "Why is education important for girls?",
+    options: [
+        "It limits opportunities",
+        "It helps achieve equality",
+        "It is unnecessary",
+        "Only boys need education"
+    ],
+    answer: 1
+},
+{
+    question: "Which SDG focuses on gender equality?",
+    options: ["SDG 1", "SDG 5", "SDG 10", "SDG 15"],
+    answer: 1
+},
+{
+    question: "Equal pay means:",
+    options: [
+        "Only men get bonuses",
+        "Women work for free",
+        "Everyone gets fair wages for same work",
+        "Children get paid more"
+    ],
+    answer: 2
+},
+{
+    question: "Who can become a leader?",
+    options: [
+        "Only men",
+        "Only women",
+        "Anyone regardless of gender",
+        "Only rich people"
+    ],
+    answer: 2
+},
+{
+    question: "What is discrimination?",
+    options: [
+        "Treating everyone equally",
+        "Judging unfairly based on gender",
+        "Helping others",
+        "Sharing opportunities"
+    ],
+    answer: 1
+},
+{
+    question: "Why should boys and girls share responsibilities?",
+    options: [
+        "To create fairness",
+        "Only girls should help",
+        "Only boys should work",
+        "Responsibilities are unnecessary"
+    ],
+    answer: 0
+},
+{
+    question: "What helps achieve gender equality?",
+    options: [
+        "Education and respect",
+        "Violence",
+        "Discrimination",
+        "Exclusion"
+    ],
+    answer: 0
+},
+{
+    question: "Can women work in science and technology?",
+    options: [
+        "No",
+        "Only sometimes",
+        "Yes, absolutely",
+        "Only men can"
+    ],
+    answer: 2
+},
+{
+    question: "Gender equality benefits:",
+    options: [
+        "Only women",
+        "Only men",
+        "Everyone in society",
+        "Nobody"
+    ],
+    answer: 2
+}
+];
+
+let score = 0;
+let answered = 0;
+
+const huts = document.querySelectorAll(".hut");
+const modal = document.getElementById("questionModal");
+const questionText = document.getElementById("questionText");
+const optionsDiv = document.getElementById("options");
+const scoreDisplay = document.getElementById("score");
+
+huts.forEach(hut => {
+
+    hut.addEventListener("click", () => {
+
+        if(hut.classList.contains("answered")) return;
+
+        const qIndex = hut.dataset.id;
+        const q = questions[qIndex];
+
+        questionText.innerText = q.question;
+        optionsDiv.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+
+            const btn = document.createElement("button");
+            btn.className = "optionBtn";
+            btn.innerText = option;
+
+            btn.onclick = () => {
+
+                if(index === q.answer){
+                    score++;
+                    scoreDisplay.innerText = score;
+                }
+
+                answered++;
+                hut.classList.add("answered");
+                hut.style.opacity = "0.5";
+
+                modal.style.display = "none";
+
+                if(answered === questions.length){
+                    endGame();
+                }
+            };
+
+            optionsDiv.appendChild(btn);
+        });
+
+        modal.style.display = "block";
+    });
+
+});
+
+function endGame(){
+
+    const endScreen = document.getElementById("endScreen");
+    const endMessage = document.getElementById("endMessage");
+    const endButton = document.getElementById("endButton");
+
+    endScreen.style.display = "flex";
+
+    if(score >= 8){
+
+        endMessage.innerText = "Proceed to Next Level!";
+        endButton.innerText = "Next Level";
+
+        endButton.onclick = () => {
+            window.location.href = "level2.html";
+        };
+
+    } else {
+
+        endMessage.innerText = "Challenge Again!";
+        endButton.innerText = "Retry";
+
+        endButton.onclick = () => {
+            location.reload();
+        };
+    }
+}
+
+</script>
+
+</body>
+</html>
