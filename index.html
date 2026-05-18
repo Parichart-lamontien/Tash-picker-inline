@@ -6,154 +6,152 @@
 <title>SDGs Gender Equality</title>
 
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        overflow: hidden;
-        background: linear-gradient(#87ceeb, #c8f0a4);
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(#87ceeb, #c8f0a4);
+}
 
-    /* Header */
-    #header {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        padding: 15px 25px;
-        box-sizing: border-box;
-        display: flex;
-        justify-content: space-between;
-        color: white;
-        font-size: 24px;
-        font-weight: bold;
-        z-index: 10;
-        text-shadow: 2px 2px 4px black;
-    }
+/* Header */
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 25px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 10;
+    text-shadow: 2px 2px 4px black;
+}
 
-    /* Village */
-    #village {
-        position: relative;
-        width: 100vw;
-        height: 100vh;
-        background:
-            linear-gradient(to bottom, #87ceeb 0%, #87ceeb 60%, #5fa84f 60%, #5fa84f 100%);
-    }
+/* Village */
+#village {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #87ceeb 0%, #87ceeb 60%, #5fa84f 60%, #5fa84f 100%);
+}
 
-    /* Straw Hut */
-    .hut {
-        position: absolute;
-        width: 100px;
-        height: 100px;
-        cursor: pointer;
-        transition: transform 0.2s;
-    }
+/* Straw Hut */
+.hut {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
 
-    .hut:hover {
-        transform: scale(1.08);
-    }
+.hut:hover {
+    transform: scale(1.08);
+}
 
-    .hut .roof {
-        width: 0;
-        height: 0;
-        border-left: 50px solid transparent;
-        border-right: 50px solid transparent;
-        border-bottom: 50px solid #d2a679;
-        position: absolute;
-        top: 0;
-    }
+.hut .roof {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 50px solid #d2a679;
+    position: absolute;
+    top: 0;
+}
 
-    .hut .body {
-        width: 80px;
-        height: 60px;
-        background: #8b5a2b;
-        position: absolute;
-        top: 45px;
-        left: 10px;
-        border-radius: 5px;
-    }
+.hut .body {
+    width: 80px;
+    height: 60px;
+    background: #8b5a2b;
+    position: absolute;
+    top: 45px;
+    left: 10px;
+    border-radius: 5px;
+}
 
-    .hut .door {
-        width: 20px;
-        height: 30px;
-        background: #3e2723;
-        position: absolute;
-        bottom: 0;
-        left: 30px;
-    }
+.hut .door {
+    width: 20px;
+    height: 30px;
+    background: #3e2723;
+    position: absolute;
+    bottom: 0;
+    left: 30px;
+}
 
-    /* Question Modal */
-    #questionModal {
-        display: none;
-        position: fixed;
-        z-index: 20;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 70%;
-        max-width: 600px;
-        background: white;
-        padding: 25px;
-        border-radius: 15px;
-        box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    }
+/* Question Modal */
+#questionModal {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
 
-    #questionText {
-        font-size: 22px;
-        margin-bottom: 20px;
-    }
+#questionText {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
 
-    .optionBtn {
-        display: block;
-        width: 100%;
-        margin: 10px 0;
-        padding: 12px;
-        font-size: 18px;
-        border: none;
-        border-radius: 10px;
-        background: #f0f0f0;
-        cursor: pointer;
-        transition: 0.2s;
-    }
+.optionBtn {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: 0.2s;
+}
 
-    .optionBtn:hover {
-        background: #d8d8d8;
-    }
+.optionBtn:hover {
+    background: #d8d8d8;
+}
 
-    /* End Screen */
-    #endScreen {
-        display: none;
-        position: fixed;
-        z-index: 30;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.8);
-        color: white;
-        text-align: center;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-    }
+/* End Screen */
+#endScreen {
+    display: none;
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
 
-    #endScreen h1 {
-        font-size: 50px;
-        margin-bottom: 20px;
-    }
+#endScreen h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
 
-    #endScreen button {
-        padding: 15px 30px;
-        font-size: 22px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        background: #ffcc00;
-    }
+#endScreen button {
+    padding: 15px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ffcc00;
+}
 
-    #endScreen button:hover {
-        background: #ffdd33;
-    }
-
+#endScreen button:hover {
+    background: #ffdd33;
+}
 </style>
 </head>
 <body>
@@ -315,103 +313,3 @@ const questions = [
         "Only sometimes",
         "Yes, absolutely",
         "Only men can"
-    ],
-    answer: 2
-},
-{
-    question: "Gender equality benefits:",
-    options: [
-        "Only women",
-        "Only men",
-        "Everyone in society",
-        "Nobody"
-    ],
-    answer: 2
-}
-];
-
-let score = 0;
-let answered = 0;
-
-const huts = document.querySelectorAll(".hut");
-const modal = document.getElementById("questionModal");
-const questionText = document.getElementById("questionText");
-const optionsDiv = document.getElementById("options");
-const scoreDisplay = document.getElementById("score");
-
-huts.forEach(hut => {
-
-    hut.addEventListener("click", () => {
-
-        if(hut.classList.contains("answered")) return;
-
-        const qIndex = hut.dataset.id;
-        const q = questions[qIndex];
-
-        questionText.innerText = q.question;
-        optionsDiv.innerHTML = "";
-
-        q.options.forEach((option, index) => {
-
-            const btn = document.createElement("button");
-            btn.className = "optionBtn";
-            btn.innerText = option;
-
-            btn.onclick = () => {
-
-                if(index === q.answer){
-                    score++;
-                    scoreDisplay.innerText = score;
-                }
-
-                answered++;
-                hut.classList.add("answered");
-                hut.style.opacity = "0.5";
-
-                modal.style.display = "none";
-
-                if(answered === questions.length){
-                    endGame();
-                }
-            };
-
-            optionsDiv.appendChild(btn);
-        });
-
-        modal.style.display = "block";
-    });
-
-});
-
-function endGame(){
-
-    const endScreen = document.getElementById("endScreen");
-    const endMessage = document.getElementById("endMessage");
-    const endButton = document.getElementById("endButton");
-
-    endScreen.style.display = "flex";
-
-    if(score >= 8){
-
-        endMessage.innerText = "Proceed to Next Level!";
-        endButton.innerText = "Next Level";
-
-        endButton.onclick = () => {
-            window.location.href = "level2.html";
-        };
-
-    } else {
-
-        endMessage.innerText = "Challenge Again!";
-        endButton.innerText = "Retry";
-
-        endButton.onclick = () => {
-            location.reload();
-        };
-    }
-}
-
-</script>
-
-</body>
-</html>
